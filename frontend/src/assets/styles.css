@@ -1,0 +1,191 @@
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #ec4899; /* pink */
+  --surface: #f8fafc;
+  --max-width: 1100px;
+}
+:root.dark {
+  --bg: #0b1220;
+  --text: #e6eef8;
+  --muted: #9aa7b8;
+  --accent: #f472b6; /* pink (dark mode) */
+  --surface: #071021;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* page background image - use the uploaded image in assets */
+  /* If you named the file differently, update this URL accordingly. */
+  background-image: url("/src/assets/preview_png.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Content card overlay to keep text readable on top of background image */
+.content-card {
+  background: rgba(255, 255, 255, 0.86);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(10, 10, 10, 0.08);
+}
+
+:root.dark .content-card {
+  background: rgba(6, 10, 18, 0.6);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+header.app-header {
+  position: relative;
+  /* header background will use the uploaded artwork */
+  background-image: url("/src/assets/header.png");
+  background-size: cover;
+  background-position: center center;
+  border-bottom: none;
+  overflow: hidden;
+}
+.app-container {
+  max-width: var(--max-width);
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 32px;
+}
+
+/* Header inner layout adjustments: make header taller and align content to bottom */
+header.app-header .app-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 100px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+/* overlay to darken/lighten header image for legibility */
+header.app-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.25),
+    rgba(0, 0, 0, 0.45)
+  );
+  pointer-events: none;
+}
+
+:root.dark header.app-header::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(2, 6, 23, 0.55),
+    rgba(2, 6, 23, 0.65)
+  );
+}
+
+/* header text and links should be visible on top of image */
+header.app-header h1,
+header.app-header nav a,
+header.app-header .theme-toggle {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* ensure the sidebar and main container remain above overlay */
+header.app-header .app-container,
+header.app-header .app-container * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    padding: 0 12px;
+  }
+}
+
+/* legacy placeholder removed above */
+
+.post-list li {
+  list-style: none;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.04);
+}
+.post-list h3 {
+  margin: 0 0 6px 0;
+}
+.post-list p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.sidebar {
+  position: relative;
+}
+.sidebar .card {
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.post-content {
+  line-height: 1.75;
+  font-size: 17px;
+}
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+}
+.post-content p {
+  margin: 0 0 1em 0;
+}
+.post-content pre {
+  background: #0b1220;
+  color: #e6eef8;
+  padding: 12px;
+  border-radius: 6px;
+  overflow: auto;
+}
+.post-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text);
+}
