@@ -4,7 +4,7 @@
   --muted: #6b7280;
   --accent: #ec4899; /* pink */
   --surface: #f8fafc;
-  --max-width: 1100px;
+  --max-width: 1400px;
 }
 :root.dark {
   --bg: #0b1220;
@@ -41,10 +41,15 @@ body {
 
 /* Content card overlay to keep text readable on top of background image */
 .content-card {
-  background: rgba(255, 255, 255, 0.86);
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 6px 18px rgba(10, 10, 10, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  /* 增大内边距，让内容区域视觉上更宽敞 */
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(10, 10, 10, 0.08);
+  /* 确保内容卡片位于背景/页眉叠层之上，避免背景透出覆盖内容 */
+  position: relative;
+  z-index: 3;
+  /* 最大宽度靠容器控制；此样式只是让卡片更“饱满” */
 }
 
 :root.dark .content-card {
@@ -72,10 +77,12 @@ header.app-header {
 .app-container {
   max-width: var(--max-width);
   margin: 24px auto;
-  padding: 0 16px;
+  /* 保持轻微内边距，但整体更紧凑以增加可用宽度 */
+  padding: 0 12px;
   display: grid;
-  grid-template-columns: 1fr 240px;
-  gap: 32px;
+  /* 主列更宽，侧边栏放宽用于展示更多侧边内容 */
+  grid-template-columns: 1fr 260px;
+  gap: 28px;
 }
 
 /* Header inner layout adjustments: make header taller and align content to bottom */
@@ -147,12 +154,18 @@ header.app-header .app-container * {
 }
 
 .sidebar {
-  position: relative;
+  /* 侧栏靠右、在滚动时保持可见 */
+  position: sticky;
+  top: 28px;
+  align-self: start;
 }
 .sidebar .card {
   padding: 16px;
   border-radius: 8px;
   background: var(--surface);
+  /* 让侧栏卡片扩展到容器的右边缘，产生靠边的视觉效果 */
+  width: calc(100% + 12px);
+  margin-right: -12px;
 }
 
 .post-content {
@@ -168,12 +181,36 @@ header.app-header .app-container * {
 .post-content p {
   margin: 0 0 1em 0;
 }
-.post-content pre {
-  background: #0b1220;
-  color: #e6eef8;
-  padding: 12px;
-  border-radius: 6px;
+.post-content pre,
+.preview-card .post-content pre {
+  /* 统一浅灰底色（用户要求），在浅/深色主题下都保持一致 */
+  background: #f5f6f7;
+  color: var(--text);
+  padding: 18px;
+  border-radius: 10px;
   overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono",
+    "Courier New", monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 暗色主题下内联代码的覆盖：使用浅色文字与较深的半透明底色 */
+:root.dark .post-content code,
+:root.dark .preview-card code {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6eef8;
+}
+
+/* 暗色主题覆盖：使用深色底与浅色文字，提升暗色主题中代码块可读性 */
+:root.dark .post-content pre,
+:root.dark .preview-card .post-content pre {
+  background: #0b1220; /* 可根据需要调整为 #0f1724 等 */
+  color: #e6eef8;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 .post-meta {
   color: var(--muted);
@@ -311,10 +348,16 @@ header.app-header .app-container * {
   margin: 12px auto;
 }
 
-/* Ensure code blocks remain scrollable on small screens */
-.post-content pre {
-  white-space: pre-wrap;
-  word-break: break-word;
+/* Inline code styling: match the requested pale-gray background */
+.post-content code,
+.preview-card code {
+  background: #f5f6f7;
+  padding: 0.12em 0.36em;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono",
+    "Courier New", monospace;
+  font-size: 0.92em;
+  color: var(--text);
 }
 
 @media (max-width: 1000px) {

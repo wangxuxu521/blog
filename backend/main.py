@@ -2,6 +2,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional
+import logging
+import traceback
 from datetime import datetime
 import re
 import db as _db
@@ -9,6 +11,14 @@ from fastapi import UploadFile, File, Request
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 from uuid import uuid4
+import logging
+
+# configure simple file logging for debugging
+logging.basicConfig(
+    filename=str(Path(__file__).parent / "error.log"),
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+)
 
 # prepare static upload directory and mount
 STATIC_DIR = Path(__file__).parent / "static"
@@ -46,6 +56,7 @@ class Post(BaseModel):
 class PostCreate(BaseModel):
     title: str
     content: str
+    tags: Optional[List[str]] = None
 
 
 # 简单内存存储
@@ -76,10 +87,17 @@ def list_posts():
 @app.post("/posts", response_model=Post)
 def create_post(p: PostCreate):
     # persist to sqlite
-    created_at = datetime.utcnow().isoformat() + "Z"
-    slug = slugify(p.title) or None
-    row = _db.create_post(p.title, p.content, slug, created_at)
-    return Post(**row)
+    try:
+        created_at = datetime.utcnow().isoformat() + "Z"
+        slug = slugify(p.title) or None
+        row = _db.create_post(p.title, p.content, slug, created_at)
+        return Post(**row)
+    except Exception as e:
+        # log the traceback for debugging
+        logging.error("Error creating post: %s", e)
+        logging.error(traceback.format_exc())
+        # return a 500 with detail for easier frontend debugging
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @app.post("/upload")

@@ -59,7 +59,7 @@
           >
         </div>
 
-        <div class="form-field">
+        <!-- <div class="form-field">
           <label>插入视频链接</label>
           <div style="display: flex; gap: 8px; align-items: center">
             <input
@@ -79,7 +79,7 @@
           <small style="color: var(--muted)"
             >视频将以 &lt;video controls&gt; 标签插入（支持直链 mp4）</small
           >
-        </div>
+        </div> -->
 
         <div class="form-actions">
           <button class="btn-primary" :disabled="submitting" @click="create">
