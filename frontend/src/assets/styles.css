@@ -32,7 +32,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   /* page background image - use the uploaded image in assets */
   /* If you named the file differently, update this URL accordingly. */
-  background-image: url("/src/assets/preview_png.png");
+  background-image: url("/src/assets/elxy.png");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -188,4 +188,137 @@ header.app-header .app-container * {
   border-radius: 8px;
   cursor: pointer;
   color: var(--text);
+}
+
+/* Post form styles */
+.post-form {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 20px;
+}
+.post-form .form-panel {
+  background: transparent;
+}
+.post-form .preview-panel {
+  background: var(--surface);
+  padding: 14px;
+  border-radius: 8px;
+  max-height: 70vh;
+  overflow: auto;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.form-field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.form-field input[type="text"],
+.form-field input[type="search"],
+.form-field textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  font-size: 0.96rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.98);
+}
+:root.dark .form-field input[type="text"],
+:root.dark .form-field textarea {
+  background: rgba(6, 10, 18, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), #f973a5);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-primary[disabled],
+.btn-secondary[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.tag-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tag-chip {
+  background: rgba(236, 72, 153, 0.12);
+  color: var(--accent);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.tag-chip button {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+.preview-card .post-content {
+  background: transparent;
+  color: var(--text);
+}
+
+/* Make images, videos and iframes in posts responsive to the container */
+.post-content img,
+.preview-card img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 12px auto;
+  border-radius: 8px;
+  max-height: 60vh;
+  object-fit: contain;
+}
+.post-content video,
+.preview-card video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 12px auto;
+}
+.post-content iframe,
+.preview-card iframe {
+  max-width: 100%;
+  display: block;
+  margin: 12px auto;
+}
+
+/* Ensure code blocks remain scrollable on small screens */
+.post-content pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 1000px) {
+  .post-form {
+    grid-template-columns: 1fr;
+  }
 }
