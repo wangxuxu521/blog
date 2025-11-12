@@ -6,7 +6,7 @@
       <div class="post-meta">{{ post.created_at }}</div>
       <div class="post-content" v-html="html"></div>
     </div>
-    <div v-else>未找到文章</div>
+    <div v-else>未找到Blog</div>
   </div>
 </template>
 

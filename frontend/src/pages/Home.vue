@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h2>文章</h2>
+    <h2>Blog</h2>
     <ul class="post-list">
       <li v-for="p in posts" :key="p.id">
         <h3>

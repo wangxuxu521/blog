@@ -365,3 +365,33 @@ header.app-header .app-container * {
     grid-template-columns: 1fr;
   }
 }
+
+/* collapse mode: 隐藏内容区、页眉和侧栏，只保留背景图和一个右下角按钮用以展开 */
+.collapsed header.app-header,
+.collapsed .app-container > .content-card,
+.collapsed .app-container > .sidebar,
+.collapsed .app-container > .app-container,
+.collapsed .persistent-controls {
+  display: none !important;
+}
+
+.collapse-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  background: linear-gradient(90deg, var(--accent), #f973a5);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.collapsed .collapse-toggle {
+  /* 当折叠时，按钮保持可见并颜色反转以示区别 */
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+}

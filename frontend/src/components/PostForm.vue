@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h2 style="margin-bottom: 12px">写新文章</h2>
+    <h2 style="margin-bottom: 12px">写新Blog</h2>
 
     <div class="post-form">
       <div class="form-panel">
@@ -10,7 +10,7 @@
             type="text"
             v-model="title"
             :disabled="submitting"
-            placeholder="输入文章标题"
+            placeholder="输入Blog标题"
           />
           <div v-if="errors.title" style="color: #ef4444; font-size: 0.9rem">
             {{ errors.title }}
@@ -83,7 +83,7 @@
 
         <div class="form-actions">
           <button class="btn-primary" :disabled="submitting" @click="create">
-            {{ submitting ? "发布中..." : "发布文章" }}
+            {{ submitting ? "发布中..." : "发布Blog" }}
           </button>
           <button class="btn-secondary" @click="preview = !preview">
             {{ preview ? "隐藏预览" : "显示预览" }}

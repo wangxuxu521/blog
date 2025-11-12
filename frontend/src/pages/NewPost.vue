@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h2>发布文章</h2>
+    <h2>发布Blog</h2>
     <PostForm @created="onCreated" />
   </div>
 </template>
