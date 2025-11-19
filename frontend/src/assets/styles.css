@@ -284,6 +284,23 @@ header.app-header .app-container * {
   cursor: pointer;
   font-weight: 600;
 }
+.btn-danger {
+  background: linear-gradient(90deg, #ff6b6b, #ef4444);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.18);
+}
+.btn-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(239, 68, 68, 0.22);
+}
+.btn-danger:active {
+  transform: translateY(0);
+}
 .btn-secondary {
   background: transparent;
   border: 1px solid rgba(0, 0, 0, 0.06);
