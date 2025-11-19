@@ -13,7 +13,7 @@
 </template>
 
 <script>
-import axios from "axios";
+import axios from "../api";
 
 export default {
   name: "Home",
@@ -22,7 +22,7 @@ export default {
   },
   methods: {
     async fetch() {
-      const res = await axios.get("http://localhost:8000/posts");
+      const res = await axios.get("/posts");
       this.posts = res.data;
     },
     excerpt(md) {

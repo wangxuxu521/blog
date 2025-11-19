@@ -11,7 +11,7 @@
 </template>
 
 <script>
-import axios from "axios";
+import axios from "../api";
 import MarkdownIt from "markdown-it";
 import prism from "prismjs";
 import createDOMPurify from "dompurify";
@@ -25,9 +25,7 @@ export default {
   methods: {
     async fetch() {
       try {
-        const res = await axios.get(
-          `http://localhost:8000/posts/slug/${this.$route.params.slug}`
-        );
+        const res = await axios.get(`/posts/slug/${this.$route.params.slug}`);
         this.post = res.data;
         const md = new MarkdownIt({ html: true, linkify: true });
         // render markdown to HTML

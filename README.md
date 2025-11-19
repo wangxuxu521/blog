@@ -7,6 +7,24 @@
 - `frontend`: Vue 前端
 - `backend`: FastAPI 后端
 
+## Docker 部署
+
+本仓库包含用于生产部署的 Docker 配置（后端使用 uvicorn，前端通过 Nginx 托管构建产物并将 `/api` 代理到后端）。
+
+构建并启动服务（在仓库根目录运行）：
+
+```powershell
+docker-compose build
+docker-compose up -d
+```
+
+访问：
+
+- 前端（已经构建并由 nginx 提供）：http://localhost:8080
+- 后端（可直接访问，或通过 nginx 代理）：http://localhost:8000 或 http://localhost:8080/api
+
+上传的文件将保存到 Docker 卷 `backend_static` 下，你可以通过 `docker-compose down` 时保留该卷。
+
 快速开始（Windows PowerShell）：
 
 1. 后端：
