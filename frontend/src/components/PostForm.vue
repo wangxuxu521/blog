@@ -113,7 +113,7 @@
 </template>
 
 <script>
-import axios from "axios";
+import axios from "../api";
 import MarkdownIt from "markdown-it";
 import prism from "prismjs";
 
@@ -164,7 +164,7 @@ export default {
       fd.append("file", f);
       try {
         this.submitting = true;
-        const res = await axios.post("/api/upload", fd, {
+        const res = await axios.post("/upload", fd, {
           headers: { "Content-Type": "multipart/form-data" },
         });
         const url = res.data.url;
@@ -201,7 +201,7 @@ export default {
       this.submitting = true;
       this.success = false;
       try {
-        const res = await axios.post("/api/posts", {
+        const res = await axios.post("/posts", {
           title: this.title,
           content: this.content,
           tags: this.tags,

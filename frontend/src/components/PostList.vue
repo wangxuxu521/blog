@@ -12,12 +12,12 @@
 </template>
 
 <script>
-import axios from "axios";
+import axios from "../api";
 export default {
   props: ["posts"],
   methods: {
     async deletePost(id) {
-      await axios.delete(`/api/posts/${id}`);
+      await axios.delete(`/posts/${id}`);
       this.$emit("deleted");
     },
   },
