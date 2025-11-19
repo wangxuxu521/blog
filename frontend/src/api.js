@@ -8,7 +8,7 @@ const API_BASE =
   (typeof process !== "undefined" &&
     process.env &&
     process.env.VITE_API_BASE) ||
-  "/api";
+  "http://localhost:8000";
 
 const api = axios.create({
   baseURL: API_BASE,
