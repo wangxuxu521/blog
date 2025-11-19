@@ -17,7 +17,7 @@ export default {
   props: ["posts"],
   methods: {
     async deletePost(id) {
-      await axios.delete(`http://localhost:8000/posts/${id}`);
+      await axios.delete(`/api/posts/${id}`);
       this.$emit("deleted");
     },
   },

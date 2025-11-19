@@ -26,7 +26,7 @@ export default {
     async fetch() {
       try {
         const res = await axios.get(
-          `http://localhost:8000/posts/slug/${this.$route.params.slug}`
+          `/api/posts/slug/${this.$route.params.slug}`
         );
         this.post = res.data;
         const md = new MarkdownIt({ html: true, linkify: true });

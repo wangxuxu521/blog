@@ -22,7 +22,7 @@ export default {
   },
   methods: {
     async fetch() {
-      const res = await axios.get("http://localhost:8000/posts");
+      const res = await axios.get("/api/posts");
       this.posts = res.data;
     },
     excerpt(md) {
