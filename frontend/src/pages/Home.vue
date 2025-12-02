@@ -25,6 +25,16 @@ export default {
       const res = await axios.get("/posts");
       this.posts = res.data;
     },
+    async onDelete(id) {
+      if (!confirm("确定要删除这篇文章吗？此操作不可恢复。")) return;
+      try {
+        await axios.delete(`/posts/${id}`);
+        // refresh list
+        this.fetch();
+      } catch (e) {
+        alert("删除失败");
+      }
+    },
     excerpt(md) {
       if (!md) return "";
       return (

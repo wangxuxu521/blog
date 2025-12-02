@@ -10,6 +10,7 @@
       <ul style="padding-left: 16px; color: var(--muted)">
         <li><router-link to="/">首页</router-link></li>
         <li><router-link to="/new">写Blog</router-link></li>
+        <li><router-link to="/agent">问答助手</router-link></li>
       </ul>
     </div>
   </aside>

@@ -2,8 +2,24 @@
   <div>
     <div v-if="loading">加载中...</div>
     <div v-else-if="post">
-      <h2>{{ post.title }}</h2>
-      <div class="post-meta">{{ post.created_at }}</div>
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <div>
+          <h2>{{ post.title }}</h2>
+          <div class="post-meta">{{ post.created_at }}</div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center">
+          <router-link to="/" @click="deletePost" class="btn-secondary"
+            >删除</router-link
+          >
+          <router-link to="/" class="btn-secondary">返回</router-link>
+        </div>
+      </div>
       <div class="post-content" v-html="html"></div>
     </div>
     <div v-else>未找到Blog</div>
@@ -98,6 +114,17 @@ export default {
         this.post = null;
       } finally {
         this.loading = false;
+      }
+    },
+    async deletePost() {
+      if (!this.post) return;
+      if (!confirm("确认删除该文章吗？此操作不可恢复。")) return;
+      try {
+        await axios.delete(`/posts/${this.post.id}`);
+        // navigate home after delete
+        this.$router.push("/");
+      } catch (e) {
+        alert("删除失败");
       }
     },
   },

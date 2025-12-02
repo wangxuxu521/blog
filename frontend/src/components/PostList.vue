@@ -1,11 +1,10 @@
 <template>
   <div>
     <h2>Blog</h2>
-    <ul>
+    <ul class="post-list">
       <li v-for="p in posts" :key="p.id">
         <h3>{{ p.title }}</h3>
         <p>{{ p.content }}</p>
-        <button @click="deletePost(p.id)">删除</button>
       </li>
     </ul>
   </div>
@@ -15,11 +14,6 @@
 import axios from "../api";
 export default {
   props: ["posts"],
-  methods: {
-    async deletePost(id) {
-      await axios.delete(`/posts/${id}`);
-      this.$emit("deleted");
-    },
-  },
+  methods: {},
 };
 </script>
