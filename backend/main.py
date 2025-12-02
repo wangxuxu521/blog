@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 from uuid import uuid4
 import logging
+import llm as _llm
 
 # configure simple file logging for debugging
 logging.basicConfig(
@@ -59,6 +60,12 @@ class PostCreate(BaseModel):
     title: str
     content: str
     tags: Optional[List[str]] = None
+
+
+class LLMRequest(BaseModel):
+    prompt: str
+    max_tokens: Optional[int] = 150
+    temperature: Optional[float] = 0.2
 
 
 # 简单内存存储
@@ -149,3 +156,20 @@ def delete_post(post_id: int):
     if ok:
         return {"ok": True}
     raise HTTPException(status_code=404, detail="Post not found")
+
+
+@app.post("/llm/generate")
+def llm_generate(req: LLMRequest):
+    """Generate text using the LangChain OpenAI wrapper.
+
+    Requires `OPENAI_API_KEY` in environment. Returns `{"text": "..."}`.
+    """
+    try:
+        text = _llm.generate_text(req.prompt, max_tokens=req.max_tokens or 150, temperature=req.temperature or 0.2)
+        return {"text": text}
+    except RuntimeError as e:
+        # missing API key or config
+        raise HTTPException(status_code=500, detail=str(e))
+    except Exception as e:
+        logging.error("LLM endpoint error: %s", e)
+        raise HTTPException(status_code=500, detail="LLM generation failed")

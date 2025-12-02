@@ -32,7 +32,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   /* page background image - use the uploaded image in assets */
   /* If you named the file differently, update this URL accordingly. */
-  background-image: url("/src/assets/elxy.png");
+  background-image: url("/src/assets/preview_png.png");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -41,7 +41,8 @@ body {
 
 /* Content card overlay to keep text readable on top of background image */
 .content-card {
-  background: rgba(255, 255, 255, 0.92);
+  /* 提高不透明度，减少背景透出 */
+  background: rgba(255, 255, 255, 0.38);
   /* 增大内边距，让内容区域视觉上更宽敞 */
   padding: 32px;
   border-radius: 12px;
@@ -53,8 +54,9 @@ body {
 }
 
 :root.dark .content-card {
-  background: rgba(6, 10, 18, 0.6);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  /* 暗色主题下也提高不透明度以增强可读性 */
+  background: rgba(6, 10, 18, 0.3);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
 }
 
 a {
